@@ -1,0 +1,37 @@
+{
+  "name": "ark-lang",
+  "displayName": "Ark Language Support",
+  "version": "0.1.0",
+  "publisher": "ark-team",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onLanguage:ark"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "ark",
+        "extensions": [".ark"],
+        "aliases": ["Ark", "ark"]
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Ark Configuration",
+      "properties": {
+        "ark.compilerPath": {
+          "type": "string",
+          "default": "../bin/arknet-0.1.0-alpha-linux-amd64",
+          "description": "Path to the arknet compiler executable"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  }
+}
